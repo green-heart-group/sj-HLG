@@ -56,12 +56,19 @@ window.hlgVerify=async function({state,scene,viewer,load,send,play,editor}){
   need(report.entries===108,'catalog')
   report.packages=Number(document.getElementById('editstatus').textContent.match(/随包文案 (\d+)/)?.[1]||0)
   phase='editor'
-  const edit=elem('#descinput');edit.value='雨水掠过引魂钓。\n<读写核对>'
+  const edit=elem('#descinput')
+  // A share may already contain the previous probe. Saving unchanged text is disabled.
+  const first='雨水掠过引魂钓。\n<读写核对>'
+  const second='窗外的雨停了。\n<再次读写核对>'
+  const original=edit.value
+  need(original===editor.text('gear.rod'),'initial description')
+  const expected=original===first?second:first
+  edit.value=expected
   edit.dispatchEvent(new Event('input',{bubbles:true}))
   const saved=await textOp(()=>elem('#archive [data-a="save"]').click())
-  need(saved.ok&&editor.text('gear.rod')===edit.value,'write item')
+  need(saved.ok&&editor.text('gear.rod')===expected,'write item')
   const publish=await textOp(()=>elem('#archive [data-a="publish"]').click())
-  need(publish.ok&&publish.entries['gear.rod']===edit.value,'bundle current copy '+publish.error)
+  need(publish.ok&&publish.entries['gear.rod']===expected,'bundle current copy '+publish.error)
   need(Object.keys(publish.entries).length===report.entries,'all text in share')
   report.exported=true
   elem('#archive [data-a="close"]').click()
@@ -109,4 +116,3 @@ window.hlgVerify=async function({state,scene,viewer,load,send,play,editor}){
   done({ok:true,ending:last.endname,round:last.g.turn,score:last.g.score})
  }catch(e){done({error:String(e),stack:String(e.stack).slice(0,600)})}
 }
-

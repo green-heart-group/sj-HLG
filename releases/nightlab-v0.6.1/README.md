@@ -1,6 +1,6 @@
 # 请把手拿开 · 化学实验室 0.6.1
 
-[下载 Windows x64 试玩包](https://github.com/green-heart-group/sj-HLG/archive/712476f54eba73b7c77b1bc92af6f2aa4b0b57b5.zip)　·　[下载本版源码工程](https://github.com/green-heart-group/sj-HLG/archive/5b6a9b680f61d2be4706497e7fb28943b0e9b08b.zip)　·　[在线查看源码与构建说明](../../nightlab/README.md)
+[下载 Windows x64 试玩包](https://github.com/green-heart-group/sj-HLG/archive/f891cc492453b4176b890f244e257c80d2117863.zip)　·　[下载本版源码工程](https://github.com/green-heart-group/sj-HLG/archive/c391e2d21ab0b2e94b469a2d65052f0d2685b66f.zip)　·　[在线查看源码与构建说明](../../nightlab/README.md)
 
 ## 第一次游玩
 
@@ -18,10 +18,10 @@
 
 试玩和源码两个链接分别打包本次发布的游戏目录和工程目录。压缩包由 GitHub 生成，校验时请比较解压出的文件。[SHA256SUMS.txt](SHA256SUMS.txt) 列出了全部 26 个游戏文件的 SHA-256。
 
-在包含 `HLG.exe` 的文件夹里打开 PowerShell，运行 `Get-FileHash .\HLG.exe -Algorithm SHA256`。本版程序的校验值为 `a009df73d9c41b9b3befb335692b9085157fc00860158dfde6811676a9ef9c11`。
+在包含 `HLG.exe` 的文件夹里打开 PowerShell，运行 `Get-FileHash .\HLG.exe -Algorithm SHA256`。本版程序的校验值为 `a9a3a14c85265f38c223728b990b278aff3130bb542afee46d7d30b0f777d872`。
 
 这次公开构建把原有的 22 张图片单独放进 `art/`。程序启动时检查图片，打包分享时也会带上这些图片。开发者可用工程中的 `-Standalone` 选项生成内嵌图片的版本。
 
 ## 验证范围
 
-公开构建通过 37 项 Rust 测试。原生窗口测试实走了进门、取物、救人、撤离到第五轮「全员到齐」的路线，还检查了抓捕画面、108 条随包文字和编辑后的分享包。测试使用隔离存档。此版本集中体验化学实验室，想探索全校请前往 [0.2.0 版本页](../v0.2.0/README.md)。
+公开构建通过 37 项 Rust 测试。原生窗口测试实走了进门、取物、救人、撤离到第五轮「全员到齐」的路线，还检查了抓捕画面、108 条随包文字和编辑后的分享包。解压分享包再次启动，第二次打包只改变了指定的一条描述。测试使用隔离存档。此版本集中体验化学实验室，想探索全校请前往 [0.2.0 版本页](../v0.2.0/README.md)。

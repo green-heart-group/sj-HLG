@@ -4,7 +4,7 @@
 
 ## 化学实验室 0.6.1 · 请把手拿开
 
-[**下载 Windows 试玩包**](https://github.com/green-heart-group/sj-HLG/archive/712476f54eba73b7c77b1bc92af6f2aa4b0b57b5.zip)　·　[**下载源码工程**](https://github.com/green-heart-group/sj-HLG/archive/5b6a9b680f61d2be4706497e7fb28943b0e9b08b.zip)　·　[查看源码与构建方法](nightlab/README.md)
+[**下载 Windows 试玩包**](https://github.com/green-heart-group/sj-HLG/archive/f891cc492453b4176b890f244e257c80d2117863.zip)　·　[**下载源码工程**](https://github.com/green-heart-group/sj-HLG/archive/c391e2d21ab0b2e94b469a2d65052f0d2685b66f.zip)　·　[查看源码与构建方法](nightlab/README.md)
 
 这是第一人称单场景试玩。门前只能挑一件物品，进门后每轮只有两点行动。你要在主任追上你之前救下同学，还得决定是马上撤离，还是多留一轮调查他的身份。
 

@@ -2,7 +2,7 @@
 
 **化学实验室 0.6.1** 是一个独立的第一人称场景。你从走廊选一件物品，进实验室救下同学，再想办法带他离开。每轮只有两点行动。把行动点花完，主任靠近时就可能来不及躲。
 
-[直接下载 Windows x64 试玩包](https://github.com/green-heart-group/sj-HLG/archive/712476f54eba73b7c77b1bc92af6f2aa4b0b57b5.zip) · [游玩说明](tools/怎么玩.txt) · [第三方声明](THIRD-PARTY-NOTICES.txt)
+[直接下载 Windows x64 试玩包](https://github.com/green-heart-group/sj-HLG/archive/f891cc492453b4176b890f244e257c80d2117863.zip) · [游玩说明](tools/怎么玩.txt) · [第三方声明](THIRD-PARTY-NOTICES.txt)
 
 ## 我只想改物品和人物的文字
 
@@ -85,6 +85,6 @@ python tools/crest.py
 
 ## 怎样判断工程正常
 
-`-Verify` 先运行 Rust 测试，再用独立的临时存档启动真正的 Windows 程序。窗口测试会检查进门、救人、物品检视、抓捕画面、第五轮撤离、文字读写和分享包的内容。测试结果写入 `bake/`。内嵌图片版有 36 项 Rust 测试，外置图片版多一项，检查程序按清单读取的每张图片。
+`-Verify` 先运行 Rust 测试，再用独立的临时存档启动真正的 Windows 程序。窗口测试会检查进门、救人、物品检视、抓捕画面、第五轮撤离、文字读写和分享包的内容。随后它会解压刚生成的分享包，再次启动游戏，重新改写一条描述并核对其余 107 条。测试结果写入 `bake/`。内嵌图片版有 36 项 Rust 测试，外置图片版多一项，检查程序按清单读取的每张图片。
 
 此目录只包含化学实验室。旧版全校探索工程和其他演示可从[仓库首页](https://github.com/green-heart-group/sj-HLG)进入。

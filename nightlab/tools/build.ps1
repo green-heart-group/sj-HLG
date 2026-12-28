@@ -52,7 +52,7 @@ try {
         Get-ChildItem -LiteralPath assets -File -Filter '*.png'|Copy-Item -Destination $art.FullName
     }
     if($Verify){
-        & "$PSScriptRoot\test-native.ps1" -Binary "$dir\HLG.exe" -ExternalArt:(!$Standalone)
+        & "$PSScriptRoot\test-native.ps1" -Binary "$dir\HLG.exe" -ExternalArt:(!$Standalone) -CheckReshare
     }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $output="$dir.zip"

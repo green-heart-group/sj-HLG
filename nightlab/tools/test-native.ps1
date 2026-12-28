@@ -1,6 +1,7 @@
 ﻿param(
  [string]$Binary = "$PSScriptRoot\..\target\x86_64-pc-windows-msvc\release\HLG.exe",
  [switch]$ExternalArt,
+ [switch]$CheckReshare,
  [int]$Seconds = 90
 )
 $ErrorActionPreference='Stop'
@@ -31,7 +32,7 @@ if(-not (Test-Path -LiteralPath $proof)){
  Get-ChildItem -LiteralPath $folder -File | Select-Object Name,Length
  if(Test-Path -LiteralPath "$folder\class.json"){
  $oldState=Get-Content "$folder\class.json" -Raw -Encoding UTF8|ConvertFrom-Json
- $oldState.run.g|Select-Object turn,phase,last 
+ $oldState.run.g|Select-Object turn,phase,last
  }}
  throw "No exit report. Completed $done. Code $($p.ExitCode)"
 }
@@ -70,10 +71,17 @@ try{
  if($full.entries.'gear.rod' -notmatch '读写核对' -or @($full.entries.PSObject.Properties).Count -ne 108){throw 'shared text'}
  if(Test-Path -LiteralPath $sidecar){
    $orig=Get-Content $sidecar -Encoding UTF8 -Raw|ConvertFrom-Json
+   if($full.entries.'gear.rod' -ceq $orig.entries.'gear.rod'){throw 'check did not change the item'}
    foreach($entry in $orig.entries.PSObject.Properties){
      if($entry.Name -ne 'gear.rod' -and $full.entries.($entry.Name) -cne $entry.Value){throw ('changed '+$entry.Name)}
    }
  }
 }finally{$zip.Dispose()}
 Write-Output ('PASS native '+(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash)
-
+if($CheckReshare){
+    # Only unpack the ZIP after all names and bytes have been verified above.
+    $unpacked=Join-Path $root 'reshare'
+    [IO.Compression.ZipFile]::ExtractToDirectory($exportFile,$unpacked)
+    & "$PSScriptRoot\test-native.ps1" -Binary "$unpacked\HLG.exe" -ExternalArt:$ExternalArt -Seconds $Seconds
+    Write-Output 'PASS reshare'
+}
