@@ -1,10 +1,20 @@
 # 理工恐怖故事 · HLG
 
-以中国高中为背景的校园恐怖探索游戏。当前可玩版本是 **HLG 0.2.0，Windows x64 原生程序**。
+一款以中国高中为背景的校园恐怖探索游戏。这里保留两个可以独立游玩的 Windows x64 版本。
 
-## 下载游玩
+## 化学实验室 0.6.1 · 请把手拿开
 
-[下载 Windows 版](https://github.com/green-heart-group/sj-HLG/raw/refs/heads/master/releases/v0.2.0/HLG_Demo_0.2.0_Windows_x64.zip)，解压后双击 `HLG.exe`。无需安装 Rust，也不需要浏览器或联网。压缩包内有游玩说明、攻略、策划案对照和验证记录。
+[**下载 Windows 试玩包**](https://github.com/green-heart-group/sj-HLG/archive/712476f54eba73b7c77b1bc92af6f2aa4b0b57b5.zip)　·　[**下载源码工程**](https://github.com/green-heart-group/sj-HLG/archive/5b6a9b680f61d2be4706497e7fb28943b0e9b08b.zip)　·　[查看源码与构建方法](nightlab/README.md)
+
+这是第一人称单场景试玩。门前只能挑一件物品，进门后每轮只有两点行动。你要在主任追上你之前救下同学，还得决定是马上撤离，还是多留一轮调查他的身份。
+
+完整解压后双击 `HLG.exe`，请把 `art` 文件夹和 `HLG.texts.json` 留在程序旁边。需要 Microsoft Edge WebView2 Runtime 和 WebGL 2。含尖叫、闪光和近距离抓捕，按 `Esc` 可调整音量和动效。
+
+[游玩与改文案说明](releases/nightlab-v0.6.1/Windows-x64/怎么玩.txt)　·　[版本说明与文件校验](releases/nightlab-v0.6.1/README.md)
+
+## 全校探索 0.2.0
+
+[下载全校探索版 Windows 试玩包](https://github.com/green-heart-group/sj-HLG/raw/refs/heads/master/releases/v0.2.0/HLG_Demo_0.2.0_Windows_x64.zip)，解压后双击 `HLG.exe`。无需安装 Rust，也不需要浏览器或联网。压缩包内有游玩说明、攻略、策划案对照和验证记录。
 
 - [版本说明与下载校验](releases/v0.2.0/README.md)
 - [游玩说明与攻略](native/docs/PLAYER_GUIDE.md)

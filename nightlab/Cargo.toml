@@ -1,0 +1,23 @@
+[package]
+name="hlg_late"
+version="0.6.1"
+edition="2021"
+autobins=false
+[dependencies]
+wry={version="=0.58.2",default-features=false}
+tao={version="=0.38.0", default-features=false,features=["rwh_06"]}
+winapi={version="0.3.9",features=["winuser","windef","wingdi","minwindef","libloaderapi","mmeapi","mmsystem","mmreg","winbase","winnt","shellapi","synchapi"]}
+serde={version="1",features=["derive"]}
+serde_json="1"
+[features]
+qa=[]
+external-art=[]
+[profile.release]
+opt-level=2
+codegen-units=8
+strip=true
+[profile.dev]
+opt-level=1
+[[bin]]
+name="HLG"
+path="src/main.rs"

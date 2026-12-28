@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.wav binary
+*.pcm binary
+*.f32 binary
+*.dat binary
+*.txt -text
+*.res binary
+*.js text eol=lf
+*.css -text
+*.rs text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf

@@ -1,0 +1,14 @@
+{
+  "name": "hlg-nightlab",
+  "version": "0.6.1",
+  "private": true,
+  "description": "理工恐怖故事 · 请把手拿开 / 化学实验室",
+  "scripts": {
+    "build": "node tools/bundle.cjs",
+    "check:ui": "node tools/test-six.cjs && node tools/ed-check.cjs && node tools/test-return.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "playwright-core": "1.56.1"
+  }
+}

@@ -1,0 +1,5 @@
+Windows-x64/** -text
+Windows-x64/*.exe binary
+Windows-x64/art/*.png binary
+SHA256SUMS.txt text eol=lf
+README.md text eol=lf
